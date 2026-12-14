@@ -1,30 +1,57 @@
 # NEX SPORTS API
 
-A complete, production-ready multi-sport data platform by **Nex Technology**.
-It retrieves real sports information from external providers, normalizes it,
-stores it in Supabase PostgreSQL, and exposes it through a comprehensive
-public REST API.
+<div align="center">
 
-**Public API base URL:** `https://nex-sports-api.vercel.app/api`
+### Real sports data. One clean REST API.
 
-The public API is free and open: **no API keys, no subscriptions, no billing,
-no email verification.** Accounts exist only for the dashboard.
+[![API Status](https://img.shields.io/badge/API-Free%20%26%20Open-ff6a00?style=for-the-badge)](https://nex-sports-api.vercel.app)
+[![PHP](https://img.shields.io/badge/PHP-8.3-777bb4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=111827)](https://react.dev/)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3fcf8e?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
 
-## What it does
+**A production-ready multi-sport platform by Nex Technology**
 
-- Live scores, fixtures, results, standings, teams, players, competitions
-  across 17 sports, normalized into one consistent JSON format.
-- Real provider data only — never mock scores or fake statistics. When a
-  provider does not supply something, the API returns an honest
-  `DATA_NOT_AVAILABLE` error or an empty result.
-- Automatic PHP endpoint discovery: drop a PHP file into
-  `server/endpoints/<category>/` and its route, documentation and admin
-  listing appear automatically. No manual route registration.
-- Background synchronization workers that persist normalized data to Supabase
-  with idempotent provider-ID mapping.
-- Public website, developer dashboard, API playground, auto-generated
-  OpenAPI docs, and a protected Super Admin dashboard.
-- Premium orange-and-black sports control-center UI with a full light theme.
+Live scores, fixtures, results, standings, teams, players and competitions —
+normalized through a single API with no API key required.
+
+</div>
+
+**Public API:** `https://nex-sports-api.vercel.app/api`
+
+> Free and open: no API keys, subscriptions, billing, email verification or
+> fake data. Accounts provide access to the developer dashboard.
+
+## Preview
+
+<table>
+  <tr>
+    <td width="50%">
+      <strong>Public sports home</strong><br>
+      <img src="docs/screenshots/01-home-dark.png" alt="NEX SPORTS API public home page" width="100%">
+    </td>
+    <td width="50%">
+      <strong>API playground</strong><br>
+      <img src="docs/screenshots/07-playground.png" alt="NEX SPORTS API playground" width="100%">
+    </td>
+  </tr>
+</table>
+
+The interface includes a developer dashboard, protected Super Admin console,
+API documentation, interactive playground and a complete light theme.
+
+## Platform capabilities
+
+- Live scores, fixtures, results, standings, teams and player data across
+  17 sports.
+- Provider-first accuracy — no mock scores or invented statistics.
+- Automatic PHP endpoint discovery with no manual route registration.
+- Auto-generated public and OpenAPI documentation.
+- Supabase PostgreSQL persistence with idempotent provider-ID mapping.
+- Background synchronization for fixtures and normalized match data.
+- Secure account sessions, Argon2id passwords, CSRF protection and Super Admin
+  controls.
+- Responsive orange-and-black sports control-center UI with dark and light
+  themes.
 
 ## Supported sports
 
