@@ -1,0 +1,81 @@
+services:
+  - type: web
+    name: nex-sports-api-backend
+    env: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/status
+    envVars:
+      - key: APP_NAME
+        value: Nex Sports API
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        value: https://nex-sports-api.vercel.app
+      - key: APP_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://nex-sports-api.vercel.app
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://nex-sports-api.vercel.app
+      - key: THESPORTSDB_API_KEY
+        value: "123"
+      - key: OPENF1_BASE_URL
+        value: https://api.openf1.org/v1
+      - key: JOLPICA_BASE_URL
+        value: https://api.jolpi.ca/ergast/f1
+      - key: CACHE_DRIVER
+        value: database
+      - key: SYNC_ENABLED
+        value: "true"
+      - key: LOG_LEVEL
+        value: warning
+      # Set these in the Render dashboard (never commit secrets):
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_DATABASE
+        value: postgres
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: API_FOOTBALL_API_KEY
+        sync: false
+
+  - type: worker
+    name: nex-sports-api-sync
+    env: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    dockerCommand: php workers/sync-sports.php
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SYNC_ENABLED
+        value: "true"
+      - key: THESPORTSDB_API_KEY
+        value: "123"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_DATABASE
+        value: postgres
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSLMODE
+        value: require
